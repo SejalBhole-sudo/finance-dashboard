@@ -41,47 +41,47 @@ function Insights() {
 
   return (
     <AnimatedPage>
-      <div className={`p-6 min-h-screen ${bg}`}>
-        <h2 className={`text-2xl font-bold mb-6 ${textPrimary}`}>Insights</h2>
+      <div className={`p-8 min-h-screen ${bg}`}>
+        <h2 className={`text-3xl font-bold mb-8 ${textPrimary}`}>Insights</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
-          <div className={`${cardBg} rounded-xl p-6 shadow-md border-l-4 border-red-500`}>
-            <p className={`text-sm mb-1 ${textSecondary}`}>Highest Spending Category</p>
-            <p className={`text-2xl font-bold ${textPrimary}`}>{highestCategory[0]}</p>
-            <p className="text-red-500 font-semibold mt-1">₹{highestCategory[1].toLocaleString('en-IN')}</p>
+          <div className={`${cardBg} rounded-xl p-8 shadow-md border-l-4 border-red-500`}>
+            <p className={`text-base mb-2 ${textSecondary}`}>Highest Spending Category</p>
+            <p className={`text-3xl font-bold ${textPrimary}`}>{highestCategory[0]}</p>
+            <p className="text-red-500 text-lg font-semibold mt-2">₹{highestCategory[1].toLocaleString('en-IN')}</p>
           </div>
-          <div className={`${cardBg} rounded-xl p-6 shadow-md border-l-4 border-green-500`}>
-            <p className={`text-sm mb-1 ${textSecondary}`}>Savings Rate</p>
-            <p className={`text-2xl font-bold ${textPrimary}`}>{savingsRate}%</p>
-            <p className="text-green-500 font-semibold mt-1">of total income saved</p>
+          <div className={`${cardBg} rounded-xl p-8 shadow-md border-l-4 border-green-500`}>
+            <p className={`text-base mb-2 ${textSecondary}`}>Savings Rate</p>
+            <p className={`text-3xl font-bold ${textPrimary}`}>{savingsRate}%</p>
+            <p className="text-green-500 text-lg font-semibold mt-2">of total income saved</p>
           </div>
-          <div className={`${cardBg} rounded-xl p-6 shadow-md border-l-4 border-blue-500`}>
-            <p className={`text-sm mb-1 ${textSecondary}`}>Most Active Month</p>
-            <p className={`text-2xl font-bold ${textPrimary}`}>{mostActiveMonth}</p>
-            <p className="text-blue-500 font-semibold mt-1">highest activity</p>
+          <div className={`${cardBg} rounded-xl p-8 shadow-md border-l-4 border-blue-500`}>
+            <p className={`text-base mb-2 ${textSecondary}`}>Most Active Month</p>
+            <p className={`text-3xl font-bold ${textPrimary}`}>{mostActiveMonth}</p>
+            <p className="text-blue-500 text-lg font-semibold mt-2">highest activity</p>
           </div>
         </div>
 
         <div className={`${cardBg} rounded-xl shadow-md overflow-hidden mb-8`}>
-          <div className={`px-6 py-4 border-b ${borderBottom}`}>
-            <h3 className={`text-lg font-semibold ${textPrimary}`}>Monthly Comparison</h3>
+          <div className={`px-8 py-5 border-b ${borderBottom}`}>
+            <h3 className={`text-xl font-semibold ${textPrimary}`}>Monthly Comparison</h3>
           </div>
           <table className="w-full">
-            <thead className={`${theadClass} text-sm`}>
+            <thead className={`${theadClass} text-lg`}>
               <tr>
-                <th className="text-left px-6 py-4">Month</th>
-                <th className="text-right px-6 py-4">Income</th>
-                <th className="text-right px-6 py-4">Expenses</th>
-                <th className="text-right px-6 py-4">Net</th>
+                <th className="text-left px-8 py-5">Month</th>
+                <th className="text-right px-8 py-5">Income</th>
+                <th className="text-right px-8 py-5">Expenses</th>
+                <th className="text-right px-8 py-5">Net</th>
               </tr>
             </thead>
             <tbody className={`divide-y ${divider}`}>
               {Object.entries(monthlyTotals).map(([month, data]) => (
                 <tr key={month} className={`${rowHover} transition-colors`}>
-                  <td className={`px-6 py-4 font-medium ${textPrimary}`}>{month}</td>
-                  <td className="px-6 py-4 text-right text-green-500 font-semibold">+₹{data.income.toLocaleString('en-IN')}</td>
-                  <td className="px-6 py-4 text-right text-red-500 font-semibold">-₹{data.expenses.toLocaleString('en-IN')}</td>
-                  <td className={`px-6 py-4 text-right font-bold ${data.income - data.expenses >= 0 ? 'text-green-500' : 'text-red-500'}`}>
+                  <td className={`px-8 py-5 text-lg font-medium ${textPrimary}`}>{month}</td>
+<td className="px-8 py-5 text-right text-lg text-green-500 font-semibold">+₹{data.income.toLocaleString('en-IN')}</td>
+<td className="px-8 py-5 text-right text-lg text-red-500 font-semibold">-₹{data.expenses.toLocaleString('en-IN')}</td>
+<td className={`px-8 py-5 text-right text-lg font-bold ${data.income - data.expenses >= 0 ? 'text-green-500' : 'text-red-500'}`}>
                     ₹{(data.income - data.expenses).toLocaleString('en-IN')}
                   </td>
                 </tr>
@@ -91,21 +91,21 @@ function Insights() {
         </div>
 
         <div className={`${cardBg} rounded-xl shadow-md overflow-hidden`}>
-          <div className={`px-6 py-4 border-b ${borderBottom}`}>
-            <h3 className={`text-lg font-semibold ${textPrimary}`}>Spending by Category</h3>
+          <div className={`px-8 py-5 border-b ${borderBottom}`}>
+            <h3 className={`text-xl font-semibold ${textPrimary}`}>Spending by Category</h3>
           </div>
-          <div className="p-6 flex flex-col gap-3">
+          <div className="p-8 flex flex-col gap-4">
             {Object.entries(categoryTotals)
               .sort((a, b) => b[1] - a[1])
               .map(([category, amount]) => (
                 <div key={category}>
-                  <div className="flex justify-between text-sm mb-1">
+                  <div className="flex justify-between text-base mb-2">
                     <span className={`font-medium ${textPrimary}`}>{category}</span>
                     <span className={textSecondary}>₹{amount.toLocaleString('en-IN')}</span>
                   </div>
-                  <div className={`w-full ${progressBg} rounded-full h-2`}>
+                  <div className={`w-full ${progressBg} rounded-full h-3`}>
                     <div
-                      className="bg-blue-500 h-2 rounded-full transition-all duration-500"
+                      className="bg-blue-500 h-3 rounded-full transition-all duration-500"
                       style={{ width: `${(amount / highestCategory[1]) * 100}%` }}
                     />
                   </div>

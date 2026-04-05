@@ -27,8 +27,8 @@ function Dashboard() {
 
   return (
     <AnimatedPage>
-      <div className={`p-6 min-h-screen ${bg}`}>
-        <h2 className={`text-2xl font-bold mb-6 ${textPrimary}`}>Dashboard Overview</h2>
+      <div className={`p-8 min-h-screen ${bg}`}>
+        <h2 className={`text-3xl font-bold mb-8 ${textPrimary}`}>Dashboard Overview</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
           {cards.map((card, index) => (
@@ -37,13 +37,13 @@ function Dashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className={`${card.color} text-white rounded-xl p-6 shadow-md`}
+              className={`${card.color} text-white rounded-xl p-8 shadow-md`}
             >
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-sm font-medium opacity-80">{card.label}</span>
-                <span className="text-2xl">{card.icon}</span>
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-base font-medium opacity-80">{card.label}</span>
+                <span className="text-3xl">{card.icon}</span>
               </div>
-              <div className="text-3xl font-bold">
+              <div className="text-4xl font-bold">
                 ₹{card.amount.toLocaleString('en-IN')}
               </div>
             </motion.div>

@@ -26,21 +26,26 @@ function AppInner() {
           />
         )}
 
+        {/* Desktop sidebar */}
         <div className="hidden lg:flex lg:flex-shrink-0">
-          <div className="w-64 sticky top-0 h-screen overflow-y-auto">
-            <Sidebar onClose={() => setSidebarOpen(false)} />
+          <div className="w-72 sticky top-0 h-screen">
+            <Sidebar />
           </div>
         </div>
 
-        <div className={`fixed inset-y-0 left-0 z-30 w-64 transition-transform duration-300 lg:hidden ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-          <Sidebar onClose={() => setSidebarOpen(false)} />
+        {/* Mobile sidebar */}
+        <div className={`fixed inset-y-0 left-0 z-30 w-72 transition-transform duration-300 lg:hidden ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+          <Sidebar />
         </div>
 
+        {/* Main content */}
         <div className="flex-1 flex flex-col min-w-0">
+          {/* Mobile topbar */}
           <div className="lg:hidden flex items-center gap-4 bg-white dark:bg-gray-900 px-4 py-3 shadow-sm">
             <button onClick={() => setSidebarOpen(true)} className="text-gray-600 dark:text-gray-300 text-2xl">☰</button>
             <h1 className="text-lg font-bold text-blue-600">💰 FinanceApp</h1>
           </div>
+
           <main className="flex-1 overflow-x-hidden overflow-y-auto">
             <AnimatePresence mode="wait">
               <Routes location={location} key={location.pathname}>
