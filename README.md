@@ -4,7 +4,7 @@ A clean, interactive finance dashboard built with React.js and Tailwind CSS. Thi
 
 ## Live Demo
 
-[View Live Demo]([YOUR_VERCEL_LINK_HERE])
+[View Live Demo](https://finance-dashboard-eight-delta.vercel.app/)
 
 ## Screenshots
 
@@ -72,7 +72,7 @@ src/
 
 1. Clone the repository
 ```bash
-   git clone [YOUR_GITHUB_LINK]
+   git clone https://github.com/SejalBhole-sudo/finance-dashboard.git 
    cd finance-dashboard
 ```
 
